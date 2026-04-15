@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-sora);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 185, 214, 0.45) rgba(21, 29, 46, 0.9);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-space-grotesk), "Segoe UI", sans-serif;
+}

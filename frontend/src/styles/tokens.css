@@ -1,0 +1,19 @@
+:root {
+  --bg-main: #0a0f1a;
+  --bg-elevated: #111a2c;
+  --bg-soft: #18233a;
+  --bg-soft-2: #202f4a;
+  --text-main: #ecf2ff;
+  --text-muted: #99a6bf;
+  --accent: #26d0ff;
+  --accent-2: #13f1c9;
+  --success: #46d892;
+  --warning: #f0b429;
+  --danger: #ff6d86;
+  --ring: #7ce8ff;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --shadow-panel: 0 8px 28px rgba(4, 8, 17, 0.45);
+}
