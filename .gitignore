@@ -19,3 +19,6 @@ venv/
 Thumbs.db
 !backend/.env.example
 .vscode/
+
+# user uploads (avatars)
+backend/media/

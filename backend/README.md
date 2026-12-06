@@ -19,15 +19,10 @@ Health check:
 
 `GET /health`
 
-## 3) Alembic
+## 3) Database tables and Alembic
 
-Create initial migration:
-
-```bash
-alembic revision --autogenerate -m "init"
-```
-
-Apply migrations:
+On a new database the tables are created automatically on first start (`AUTO_CREATE_TABLES=true`).
+The Alembic migrations (002-005) only upgrade databases that were created by an older version of the app:
 
 ```bash
 alembic upgrade head
@@ -54,6 +49,6 @@ docker run --rm -p 8000:8000 --env-file .env discord-backend
 
 ## 6) WebSocket routes
 
-- /ws/servers/{server_id}/channels/{channel_id} (message realtime, typing events)
+- /ws/servers/{server_id}/channels/{channel_id} (message realtime)
 - /ws/presence/{server_id} (presence)
 - /ws/voice/{channel_id} (WebRTC signaling: room_join, room_leave, offer, answer, ice_candidate, voice_presence)

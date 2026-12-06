@@ -1,59 +1,70 @@
-# Pulse Community – Discord-like Chat Platform
+# Pulse Community – Discord Benzeri Sohbet Platformu
 
-A full-stack, real-time community platform inspired by Discord: servers, text channels,
-voice channels, roles and moderation, built with **Next.js** and **FastAPI**.
+Discord'dan esinlenen, gerçek zamanlı bir topluluk platformu: sunucular, yazılı ve sesli kanallar,
+roller ve moderasyon. **Next.js** ve **FastAPI** ile geliştirilmiş full stack bir projedir.
 
-## Features
+## Özellikler
 
-- **Accounts** – register / log in with e-mail or Google, profile with avatar and appearance settings
-- **Servers** – create public or private servers, invite links, discover public servers
-- **Channels** – categories, text channels and voice channels
-- **Real-time chat** – messages, typing indicator and online presence over WebSockets
-- **Voice** – voice channels with WebRTC (the backend handles signaling: offer / answer / ICE candidates)
-- **Roles & permissions** – role-based access control per server
-- **Moderation** – ban, mute and user reports
-- **Search** – API endpoint for searching users and messages
+- **Hesaplar** – e-posta veya Google ile kayıt / giriş, profil fotoğrafı ve görünüm ayarları
+- **Sunucular** – herkese açık veya özel sunucu oluşturma, davet bağlantıları, açık sunucuları keşfetme
+- **Kanallar** – kategoriler, yazılı kanallar ve sesli kanallar
+- **Gerçek zamanlı sohbet** – WebSocket üzerinden mesajlar ve çevrim içi durum (presence)
+- **Sesli görüşme** – WebRTC ile sesli kanallar (sinyalleşmeyi backend yürütür: offer / answer / ICE candidate)
+- **Roller ve yetkiler** – her sunucu için rol tabanlı erişim kontrolü (RBAC)
+- **Moderasyon** – yasaklama (ban), susturma (mute) ve kullanıcı şikâyetleri
+- **Arama** – kullanıcı ve mesaj aramak için API uç noktası (yalnızca üyesi olunan sunuculardaki mesajlar)
 
-## Tech stack
+## Kullanılan teknolojiler
 
-| Part | Technologies |
+| Bölüm | Teknolojiler |
 |---|---|
 | Frontend | Next.js (App Router), React, TypeScript, Tailwind CSS |
 | Backend | Python, FastAPI, SQLAlchemy, PostgreSQL |
-| Real-time | WebSocket, WebRTC |
-| Tooling | Docker, Git |
+| Gerçek zamanlı | WebSocket, WebRTC |
+| Araçlar | Docker, Git |
 
-Developed with Claude Code as an AI coding agent; I defined the features, the architecture and tested the app.
+Proje, yapay zekâ kodlama ajanı Claude Code ile geliştirildi; özellikleri ve mimariyi ben belirledim, uygulamayı ben test ettim.
 
-## Project structure
+## Proje yapısı
 
 ```
-backend/    FastAPI app (api/, models/, schemas/, services/, websocket/) + Alembic migrations
-frontend/   Next.js app (app/, components/, features/, hooks/, lib/)
+backend/    FastAPI uygulaması (api/, models/, schemas/, services/, websocket/) + Alembic migration'ları
+frontend/   Next.js uygulaması (app/, components/, features/, hooks/, lib/)
 ```
 
-## Running locally
+## Yerelde çalıştırma
 
-**Requirements:** Python 3.12, Node.js 20+, PostgreSQL
+**Gereksinimler:** Python 3.12, Node.js 20+, Docker (PostgreSQL için)
 
-**Backend**
+**1. Veritabanı (PostgreSQL)**
+
+```bash
+docker run -d --name pulse-db -p 5432:5432 \
+  -e POSTGRES_USER=discord -e POSTGRES_PASSWORD=discord123 -e POSTGRES_DB=discord_db \
+  postgres:16
+```
+
+**2. Backend**
 
 ```bash
 cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env              # then set DATABASE_URL and JWT_SECRET
-alembic upgrade head
-uvicorn app.main:app --reload     # http://localhost:8000  (health check: /health)
+cp .env.example .env              # JWT_SECRET değerini değiştirin
+uvicorn app.main:app --reload     # http://localhost:8000  (sağlık kontrolü: /health)
 ```
 
-**Frontend**
+İlk çalıştırmada tablolar otomatik oluşturulur (`AUTO_CREATE_TABLES=true`).
+Google ile giriş için `.env` dosyasına `GOOGLE_CLIENT_ID` ve `GOOGLE_CLIENT_SECRET` eklenmelidir; e-posta ile giriş bunlar olmadan çalışır.
+
+**3. Frontend**
 
 ```bash
 cd frontend
+cp .env.example .env.local        # backend adresi: http://localhost:8000/api
 npm install
 npm run dev                       # http://localhost:3000
 ```
 
-More details: [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md)
+Daha fazla ayrıntı: [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md)
