@@ -14,8 +14,6 @@ class Settings(BaseSettings):
     backend_cors_origins: list[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "http://100.97.63.16:3000",
-        "http://192.168.1.155:3000",
     ]
 
     jwt_secret: str = "change-me"
@@ -23,7 +21,7 @@ class Settings(BaseSettings):
     access_token_expire: int = 15
     refresh_token_expire_days: int = 7
     password_reset_expire_minutes: int = 30
-    expose_reset_token_for_dev: bool = True
+    expose_reset_token_for_dev: bool = False  # dev only: returns the reset token in the API response
 
     google_client_id: str = ""
     google_client_secret: str = ""

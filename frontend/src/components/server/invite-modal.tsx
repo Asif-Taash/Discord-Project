@@ -16,12 +16,11 @@ const InviteModal: React.FC<InviteModalProps> = ({
 
   if (!open) return null;
 
-  // Tailscale URL ve link dönüştürme fonksiyonun başında olmalı
-  const TAILSCALE_URL = "https://desktop-pt3v79f.tail7391b4.ts.net/";
-  const displayInviteLink = inviteLink.replace(
-    /^http:\/\/localhost(?::\d+)?\//,
-    TAILSCALE_URL,
-  );
+  // Optional public address (e.g. a Tailscale URL) shown instead of localhost in invite links
+  const publicUrl = process.env.NEXT_PUBLIC_PUBLIC_URL;
+  const displayInviteLink = publicUrl
+    ? inviteLink.replace(/^http:\/\/localhost(?::\d+)?\//, publicUrl.replace(/\/?$/, "/"))
+    : inviteLink;
 
   // Use portal to render modal at the document body level
   return createPortal(

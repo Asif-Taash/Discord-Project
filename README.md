@@ -5,14 +5,14 @@ voice channels, roles and moderation, built with **Next.js** and **FastAPI**.
 
 ## Features
 
-- **Accounts** – register / log in with e-mail or Google, password reset, profile with avatar and appearance settings
+- **Accounts** – register / log in with e-mail or Google, profile with avatar and appearance settings
 - **Servers** – create public or private servers, invite links, discover public servers
 - **Channels** – categories, text channels and voice channels
 - **Real-time chat** – messages, typing indicator and online presence over WebSockets
 - **Voice** – voice channels with WebRTC (the backend handles signaling: offer / answer / ICE candidates)
 - **Roles & permissions** – role-based access control per server
 - **Moderation** – ban, mute and user reports
-- **Search** – search users and messages
+- **Search** – API endpoint for searching users and messages
 
 ## Tech stack
 

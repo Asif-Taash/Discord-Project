@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  allowedDevOrigins: ["100.97.63.16", "desktop-pt3v79f.tail7391b4.ts.net"],
+  // Extra hosts allowed to open the dev server (e.g. a phone on the LAN), comma separated.
+  allowedDevOrigins: (process.env.ALLOWED_DEV_ORIGINS ?? "").split(",").filter(Boolean),
 };
 
 export default nextConfig;
