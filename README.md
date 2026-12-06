@@ -11,8 +11,8 @@ voice channels, roles and moderation, built with **Next.js** and **FastAPI**.
 - **Real-time chat** – messages, typing indicator and online presence over WebSockets
 - **Voice** – voice channels with WebRTC (the backend handles signaling: offer / answer / ICE candidates)
 - **Roles & permissions** – role-based access control per server
-- **Moderation** – moderation tools for server owners and moderators
-- **Search** – search across servers and messages
+- **Moderation** – ban, mute and user reports
+- **Search** – search users and messages
 
 ## Tech stack
 
@@ -43,7 +43,7 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env              # then set DATABASE_URL and the secret key
+cp .env.example .env              # then set DATABASE_URL and JWT_SECRET
 alembic upgrade head
 uvicorn app.main:app --reload     # http://localhost:8000  (health check: /health)
 ```
